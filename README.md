@@ -91,11 +91,43 @@ AI 결과를 기준에 맞춰 검토하고, 개선 효과는 숫자로 확인합
 
 <br>
 
-## 그 밖의 작업
+## 게임
+
+### Simple Miner Tycoon
+
+기획은 직접 쓰고 개발·디자인·보안은 Claude Code 에이전트 부서에 맡겨 만드는 Roblox 채광 타이쿤 게임
+
+<sub>2026.11 – 진행 중 · 개인(기획·결정·AI 에이전트 운영) · 1주 차 프로토타입<br>Roblox Studio · Luau · ProfileStore · Python 밸런스 시뮬레이션 · Claude Code 워크플로</sub>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/work/simpleminertycoon-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/work/simpleminertycoon-light.webp">
+  <img src="assets/work/simpleminertycoon-light.webp" width="100%" alt="Simple Miner Tycoon 플레이 화면. 캐릭터가 존 1의 광석 노드를 캐고, 위쪽에 코인과 가방 무게, 왼쪽에 튜토리얼 목표, 가운데에 목표 달성 알림이 보인다">
+</picture>
+
+<sub>Roblox Studio 모의 플레이 녹화(2026-11-15) · 위쪽 ‘저장 안 됨’은 저장을 끈 테스트 모드 표시</sub>
+
+**기획**&ensp;채광 → 가방(kg) 가득 → 존 입구 상인에게 판매 → 업그레이드 → 포탈 해금을 한 바퀴로 두고, 곡괭이 16단계·가방 14단계·근력과 스피드·집·펫의 성장 축 5개와 환생·끝없는 심연·4주 시즌을 얹었습니다. 모바일 플레이 비중이 크고 곡괭이 업그레이드가 체감 속도를 정해야 해서, 채광은 연타 대신 누르고 있으면 휘두르는 방식으로 정했습니다.
+
+**밸런스**&ensp;경제·성장, 첫 15분, 환생, 스텝업 랜덤 상자 모델 4개를 Python으로 만들어 숫자를 맞췄습니다. 시뮬레이션 기준 무과금 유저는 첫 포탈까지 15분, 첫 환생까지 3.4시간이 걸립니다.
+
+**맡은 일**&ensp;기획안 작성과 결정, PM 1명과 부서 8개로 된 AI 조직과 모델 배분 설계, 부서 에이전트를 함께 돌리는 Claude Code 워크플로 33개 실행
+
+**결과**&ensp;존 1(초원 채석장)에서 채광, 가방, 판매, 상점, 튜토리얼 목표가 이어지는 프로토타입입니다. 판정은 모두 서버가 하고 저장은 ProfileStore로 짰으며, Luau 스크립트 98개(약 3만 6천 줄)를 Studio와 dev 저장소에 같은 경로로 맞춰 두고 대조 도구로 확인합니다. AI 메시 생성은 모양이 원하는 대로 나오지 않아, 맵과 에셋은 기본 파트를 Luau 빌드 스크립트로 조립해 존마다 다시 찍어낼 수 있게 했습니다.
+
+**검수·보안**&ensp;구현 계획은 독립 검토 34건과 보안 검토 16건을 반영하고 보안 재검토를 통과한 뒤 확정했습니다. 단계마다 구현 전 보안 검토와 구현 후 모의 해킹을 게이트로 두고, 이동 검사 같은 보안 임계값은 모든 클라이언트에 복제되는 Config가 아닌 서버 전용 모듈에 두었습니다.
+
+[기획·운영 저장소 →](https://github.com/SimpleMinerTycoon/hq)&ensp;·&ensp;[게임 코드 →](https://github.com/SimpleMinerTycoon/dev)&ensp;·&ensp;[맵·UI →](https://github.com/SimpleMinerTycoon/design)
+
+<br>
 
 **[FManager](https://github.com/AhnJung-min/fm_shrew)**<br>
-<sub>2026.11 – 12 · 개인</sub><br>
-Football Manager 26 옆에 띄워 두는 Windows 보조 앱과 게임 안 플러그인. 대시보드, 전술판, 영입 후보 추천, 선수 비교, 능력치 에디터
+<sub>2026.11 – 12 · 개인 · Electron · React · TypeScript, C# 게임 플러그인</sub><br>
+Football Manager 26 옆에 띄워 두는 Windows 보조 앱과 게임 안 플러그인. 세이브 파일을 읽어 대시보드, 전술판, 영입 후보 추천, 선수 비교를 보여 주고, 에디터로 실행 중인 게임의 값을 바로 수정
+
+<br>
+
+## 그 밖의 작업
 
 **[Shrew AI Company](https://github.com/AhnJung-min/ShrewAICompany)**<br>
 <sub>2026.10 · 개인</sub><br>
@@ -146,6 +178,7 @@ IoT 빅데이터 응용 교육과정 성과물 경진대회 장려상 · 2024.12
 **LLM · 모델**&ensp;OpenAI API(Structured Outputs), LangGraph, vLLM, LoRA, Upstage Solar Embedding<br>
 **백엔드 · 데이터**&ensp;Python, FastAPI, Flask, PostgreSQL · pgvector, SQLite, MySQL, Neo4j<br>
 **프론트엔드**&ensp;React, TypeScript, Next.js, Streamlit, Chart.js<br>
+**게임**&ensp;Roblox Studio, Luau, ProfileStore, Electron, C# 게임 플러그인<br>
 **자동화 · 품질**&ensp;일정 자동 실행·백업 스크립트, 판정 규칙 코드화, pytest, Docker Compose
 
 <br>

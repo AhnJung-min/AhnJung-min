@@ -156,6 +156,7 @@ SHOTS = {
     "creativechecker": "nf_cc_poster_r.jpg",
     "asab": "nf_asab_dash.jpg",
     "wayfinder": "nf_wf_start.jpg",
+    "simpleminertycoon": "smt_play.png",
 }
 MAT = {
     "light": dict(bg=(244, 244, 245, 255), edge=(0, 0, 0, 20), outer=None),
